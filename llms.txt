@@ -38,6 +38,7 @@ Comparação da média mensal de janeiro a outubro de 2026, antes da IA, com nov
 - [CRM AutoGenius](https://motogenius.com.br/#crm): funis de moto, consórcio e peças. Também funciona com o CRM que a loja já usa, como o Kommo.
 - [Segurança e controle](https://motogenius.com.br/#controle): humano assume a qualquer momento, sem preço inventado, LGPD.
 - [Resultados](https://motogenius.com.br/#resultados) e [painel por anúncio](https://motogenius.com.br/#painel).
+- [Caso completo da Moto Fácil Shineray](https://motogenius.com.br/caso-moto-facil/): antes e depois, o que foi implantado e como os números foram medidos.
 - [Implantação](https://motogenius.com.br/#implantacao): menos de 30 dias, em 4 semanas.
 - [Perguntas frequentes](https://motogenius.com.br/#duvidas).
 

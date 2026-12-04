@@ -4,6 +4,7 @@
 
 Site: https://motogenius.com.br
 Resumo curto: https://motogenius.com.br/llms.txt
+Caso completo: https://motogenius.com.br/caso-moto-facil/
 
 ## O problema que resolve
 
