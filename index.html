@@ -37,7 +37,7 @@
   <link rel="apple-touch-icon" href="assets/favicon_192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script type="application/ld+json">
 {
@@ -297,7 +297,7 @@
   <div class="hero__bg" aria-hidden="true"></div>
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="eyebrow reveal"><span class="dot"></span> IA para lojas de motos · qualquer marca</p>
+      <p class="eyebrow reveal"><span class="dot"></span> IA para lojas de motos de qualquer marca</p>
       <h1 class="display reveal">Seu lead respondido em <span class="grad-text">15 segundos.</span> Sábado às 22h também.</h1>
       <p class="lead reveal">O MotoGenius atende o cliente no WhatsApp na hora, mostra a moto, simula o crédito nos bancos e entrega ao seu vendedor quem <strong>já está aprovado</strong>. Seu time só liga para quem pode comprar.</p>
       <div class="hero__ctas reveal">
@@ -312,19 +312,26 @@
     </div>
 
     <div class="hero__visual reveal" aria-label="Exemplo de conversa do MotoGenius no WhatsApp">
-      <div class="gauge-card float-a">
-        <svg class="gauge" viewBox="0 0 200 120" aria-hidden="true">
-          <defs>
-            <linearGradient id="g-arc" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#FF001C"/><stop offset=".35" stop-color="#D80073"/><stop offset=".55" stop-color="#6438EF"/><stop offset=".78" stop-color="#00D8F9"/><stop offset="1" stop-color="#0081FF"/>
-            </linearGradient>
-          </defs>
-          <path d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12" stroke-linecap="round"/>
-          <path class="gauge__arc" d="M20 105 A80 80 0 0 1 180 105" fill="none" stroke="url(#g-arc)" stroke-width="12" stroke-linecap="round" pathLength="100"/>
-          <g class="gauge__needle"><line x1="100" y1="105" x2="100" y2="42" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="105" r="8" fill="#fff"/></g>
-        </svg>
-        <div class="gauge-card__txt"><small>Primeira resposta</small><b>28 min <i>→</i> <span class="grad-text">15 s</span></b></div>
-      </div>
+      <svg class="speedo" viewBox="-60 -60 720 600" aria-hidden="true">
+        <defs>
+          <linearGradient id="g-arc" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#FF001C"/><stop offset=".35" stop-color="#D80073"/><stop offset=".55" stop-color="#6438EF"/><stop offset=".78" stop-color="#00D8F9"/><stop offset="1" stop-color="#0081FF"/>
+          </linearGradient>
+          <linearGradient id="g-speedo" gradientUnits="userSpaceOnUse" x1="30" y1="0" x2="570" y2="0">
+            <stop offset="0" stop-color="#EA0010"/><stop offset=".25" stop-color="#FF001C"/><stop offset=".38" stop-color="#D80073"/><stop offset=".52" stop-color="#6438EF"/><stop offset=".68" stop-color="#246BFF"/><stop offset=".86" stop-color="#00D8F9"/><stop offset="1" stop-color="#0081FF"/>
+          </linearGradient>
+          <filter id="sp-glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter>
+          <radialGradient id="sp-dotfill" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#9BFFFF"/><stop offset=".5" stop-color="#00E8F9"/><stop offset="1" stop-color="#008CF6"/></radialGradient>
+        </defs>
+        <path d="M73.1 431.0 A262 262 0 1 1 526.9 431.0" class="sp-track"/>
+        <path d="M107.7 411.0 A222 222 0 1 1 492.3 411.0" class="sp-dash"/>
+        <path d="M73.1 431.0 A262 262 0 1 1 526.9 431.0" class="sp-glow" id="sp-glow" pathLength="100" filter="url(#sp-glow)"/>
+        <path d="M73.1 431.0 A262 262 0 1 1 526.9 431.0" class="sp-fill" id="sp-fill" pathLength="100"/>
+        <g class="sp-ticks"><line x1="54.0" y1="442.0" x2="43.7" y2="448.0"/><line x1="54.0" y1="158.0" x2="43.7" y2="152.0"/><line x1="300.0" y1="16.0" x2="300.0" y2="4.0"/><line x1="546.0" y1="158.0" x2="556.3" y2="152.0"/><line x1="546.0" y1="442.0" x2="556.3" y2="448.0"/></g>
+        <g class="sp-labels"><text x="5.4" y="468.0" text-anchor="start">1 h</text><text x="19.4" y="144.0" text-anchor="middle" class="sp-was">28 min</text><text x="19.4" y="164.0" text-anchor="middle" class="sp-tag">antes</text><text x="300.0" y="-18.0" text-anchor="middle">5 min</text><text x="580.6" y="144.0" text-anchor="middle">1 min</text><text x="594.6" y="468.0" text-anchor="end" class="sp-now">15 s</text><text x="594.6" y="488.0" text-anchor="end" class="sp-tag sp-tag--now">agora</text></g>
+        <g class="sp-read"><text x="300" y="318" text-anchor="middle" class="sp-read__v" id="sp-read">28 min</text><text x="300" y="360" text-anchor="middle" class="sp-read__l">primeira resposta ao cliente</text></g>
+        <circle class="sp-dot" id="sp-dot" r="19" cx="73.1" cy="169.0" fill="url(#sp-dotfill)"/>
+      </svg>
 
       <div class="phone">
         <div class="phone__top">
@@ -383,7 +390,6 @@
         <figcaption><span class="pill pill--red">Sem resposta</span> Visto às 22:14</figcaption>
       </figure>
       <div>
-        <p class="kicker reveal">O problema</p>
         <h2 class="h2 reveal">Ele viu o vídeo da moto, sentiu vontade e chamou. <span class="muted">Sua loja estava fechada.</span></h2>
         <p class="body reveal">O cliente de moto manda mensagem para três ou quatro lojas ao mesmo tempo e fecha com quem aprovar o crédito primeiro. Se ninguém responde, ele não espera até segunda: compra do concorrente.</p>
         <div class="stats3">
@@ -424,8 +430,7 @@
 <section class="section section--alt" id="como-funciona">
   <div class="wrap">
     <div class="center-head">
-      <p class="kicker reveal">Conheça o pré-atendente</p>
-      <h2 class="h2 reveal">Um vendedor de pré-atendimento <span class="grad-text">que nunca dorme.</span></h2>
+      <h2 class="h2 reveal">Um vendedor de pré-atendimento que nunca dorme.</h2>
       <p class="body reveal">Com o nome e o jeito da sua loja. Ele não fecha a venda: prepara o cliente para o seu vendedor fechar.</p>
     </div>
 
@@ -589,14 +594,14 @@
   <div class="wrap">
     <div class="center-head">
       <p class="kicker reveal">CRM AutoGenius</p>
-      <h2 class="h2 reveal">O funil anda <span class="grad-text">sozinho.</span></h2>
+      <h2 class="h2 reveal">O funil anda sozinho.</h2>
       <p class="body reveal">Cada conversa vira um card. A IA preenche os dados, move a etapa, marca o anúncio de origem e distribui entre os vendedores. Sua equipe abre o CRM e vê onde cada cliente está.</p>
     </div>
 
     <div class="crm reveal" id="crm-board">
       <div class="crm__top">
         <div class="crm__tabs" role="tablist" aria-label="Funis do CRM">
-          <button role="tab" aria-selected="true" data-funnel="moto">Moto · financiamento</button>
+          <button role="tab" aria-selected="true" data-funnel="moto">Financiamento de moto</button>
           <button role="tab" aria-selected="false" data-funnel="cons">Consórcio</button>
           <button role="tab" aria-selected="false" data-funnel="pecas">Peças, oficina e à vista</button>
         </div>
@@ -651,7 +656,7 @@
   <div class="wrap">
     <div class="center-head">
       <p class="kicker reveal">Segurança e controle</p>
-      <h2 class="h2 reveal">A loja continua <span class="grad-text">no comando.</span></h2>
+      <h2 class="h2 reveal">A loja continua no comando.</h2>
       <p class="body reveal">A IA trabalha dentro das regras que a sua equipe aprova. E qualquer pessoa da loja assume a conversa quando quiser.</p>
     </div>
     <div class="guard">
@@ -669,7 +674,7 @@
 <section class="section section--glow" id="resultados">
   <div class="wrap">
     <div class="center-head">
-      <p class="kicker reveal">Dados reais · Moto Fácil Shineray</p>
+      <p class="kicker reveal">Dados reais da Moto Fácil Shineray</p>
       <h2 class="h2 reveal">Mesmo volume de leads. <span class="grad-text">2,6× mais clientes aprovados.</span></h2>
       <p class="body reveal">O MotoGenius foi construído e testado na operação diária de uma concessionária, com um sócio que vende moto todo dia. Comparamos a média de janeiro a outubro de 2026, antes da IA, com novembro de 2026, com a IA atendendo todos os leads.</p>
     </div>
@@ -712,7 +717,7 @@
       </div>
     </div>
     <p class="source center">Fonte: CRM e painel da IA da Moto Fácil Shineray. Média mensal de janeiro a outubro de 2026 (antes da IA) comparada a novembro de 2026. “2 em 3”: origem das vendas registrada no CRM em outubro e novembro de 2026.</p>
-    <p class="center" style="margin-top:22px"><a class="link-arrow" href="caso-moto-facil/">Leia o caso completo da Moto Fácil <span aria-hidden="true">→</span></a></p>
+    <p class="center" style="margin-top:22px"><a class="link-arrow" href="caso-moto-facil/">Leia o caso completo da Moto Fácil</a></p>
   </div>
 </section>
 
@@ -721,7 +726,7 @@
   <div class="wrap split split--wide">
     <div>
       <p class="kicker reveal">Painel</p>
-      <h2 class="h2 reveal">Saiba qual anúncio <span class="grad-text">vende moto</span>, não só qual gera lead.</h2>
+      <h2 class="h2 reveal">Saiba qual anúncio vende moto, não só qual gera lead.</h2>
       <p class="body reveal">Cada etapa do funil, o tempo de resposta da equipe e a conversão por vendedor e por anúncio, atualizados sozinhos. Antes, só 6% dos leads tinham a origem marcada. Agora, 100%. Para redes e grupos, todas as lojas num painel só.</p>
       <div class="callout reveal">
         <p>O anúncio <b>#66</b> trouxe 35% menos leads que o <b>#91</b>, mas gerou <b>mais CPFs</b> (242 contra 228) e <b>mais aprovados</b> (53 contra 44). Sem o painel, a loja continuaria investindo no anúncio que traz volume e não traz venda.</p>
@@ -751,8 +756,7 @@
 <section class="section section--alt" id="lado-a-lado">
   <div class="wrap split split--media split--rev">
     <div>
-      <p class="kicker reveal">Lado a lado</p>
-      <h2 class="h2 reveal">Não substitui seu vendedor. <span class="grad-text">Faz ele vender mais.</span></h2>
+      <h2 class="h2 reveal">Não substitui seu vendedor. Faz ele vender mais.</h2>
       <p class="body reveal">O pré-atendente faz o trabalho repetitivo: responder, coletar dado, insistir. Seu vendedor fica com o que só gente faz bem: ligar, negociar e entregar a chave.</p>
       <div class="compare reveal" role="table" aria-label="Atendimento comum comparado ao MotoGenius">
         <div class="compare__row compare__head" role="row"><span role="columnheader"></span><span role="columnheader">Atendimento comum</span><span role="columnheader">Com MotoGenius</span></div>
@@ -818,8 +822,7 @@
 <section class="section section--alt" id="para-quem">
   <div class="wrap">
     <div class="center-head">
-      <p class="kicker reveal">Para quem é</p>
-      <h2 class="h2 reveal">Para quem vende moto. <span class="grad-text">De qualquer marca.</span></h2>
+      <h2 class="h2 reveal">Para quem vende moto. De qualquer marca.</h2>
     </div>
     <div class="who">
       <article class="who__card reveal"><span>01</span><h3>Concessionárias</h3><p>Lojas de marca que recebem lead de anúncio todo dia e precisam aprovar crédito rápido.</p></article>
@@ -863,8 +866,7 @@
   <div class="wrap">
     <div class="split split--wide">
       <div>
-        <p class="kicker reveal">Como começa</p>
-        <h2 class="h2 reveal">Em menos de 30 dias, sua loja <span class="grad-text">atende assim.</span></h2>
+        <h2 class="h2 reveal">Em menos de 30 dias, sua loja atende assim.</h2>
         <p class="body reveal">A gente faz tudo. Sua equipe só precisa passar o catálogo e os acessos. Depois do lançamento, cada erro visto numa conversa vira uma regra nova: o atendimento melhora toda semana.</p>
         <p class="req reveal"><b>O que a loja precisa ter:</b> número no WhatsApp Business API, cadastro nos bancos e os vídeos das motos. O CRM a gente leva: o CRM da AutoGenius, com todas as etapas da venda. Se a loja já usa outro, como o Kommo, o MotoGenius trabalha com ele.</p>
       </div>
@@ -890,7 +892,7 @@
         </div>
       </div>
       <div class="group__copy">
-        <h2 class="h2">Não somos uma agência de marketing. <span class="grad-text">Somos uma empresa de inteligência artificial.</span></h2>
+        <h2 class="h2">Não somos uma agência de marketing. Somos uma empresa de inteligência artificial.</h2>
         <p class="body">O MotoGenius é a plataforma para lojas de motos da AutoGenius, software house de IA de Recife que coloca inteligência artificial para trabalhar dentro de empresas de todo o Brasil. A agência traz o lead; a gente cuida do que vem depois do anúncio, com tecnologia que nós mesmos desenvolvemos. E funciona junto com a sua agência.</p>
         <ul class="group__nums">
           <li><b>80+</b><span>empresas com IA da AutoGenius em produção</span></li>
@@ -918,7 +920,6 @@
 <section class="section" id="duvidas">
   <div class="wrap faq-wrap">
     <div>
-      <p class="kicker reveal">Dúvidas</p>
       <h2 class="h2 reveal">Perguntas que todo dono de loja faz.</h2>
     </div>
     <div class="faq">

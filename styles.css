@@ -26,7 +26,8 @@
   --radius-sm: 14px;
   --wrap: 1200px;
   --display: "Montserrat", system-ui, sans-serif;
-  --text: "Inter", system-ui, sans-serif;
+  --text: "Barlow", system-ui, sans-serif;
+  --cond: "Barlow Condensed", "Barlow", system-ui, sans-serif;
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
 
@@ -905,3 +906,84 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .notfound b { display: block; font: italic 900 clamp(90px, 20vw, 200px)/1 var(--display); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
 @media (max-width: 920px) { .case-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .case-grid { grid-template-columns: 1fr; } .prose table { font-size: 13.5px; } .prose th, .prose td { padding: 10px 8px; } }
+
+/* ==========================================================
+   v4 · direção de arte
+   - Momento principal: o velocímetro da marca no hero.
+   - Montserrat itálica nos títulos (da logo), Barlow no texto
+     (família de placa de estrada) e Barlow Condensed nos números,
+     como no painel de uma moto.
+   - Resto calmo: sem fade em cada bloco, rótulos em caixa normal,
+     títulos alinhados à esquerda.
+   ========================================================== */
+
+/* ---------- velocímetro ---------- */
+.hero__visual { padding: 70px 0 40px; }
+.phone { z-index: 1; }
+.speedo { position: absolute; left: 50%; top: -6px; width: 700px; max-width: none; transform: translateX(-50%); z-index: 0; pointer-events: none; overflow: visible; }
+.sp-track { fill: none; stroke: rgba(160,190,255,.08); stroke-width: 24; stroke-linecap: round; }
+.sp-fill { fill: none; stroke: url(#g-speedo); stroke-width: 24; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 75; }
+.sp-glow { fill: none; stroke: url(#g-speedo); stroke-width: 34; stroke-linecap: round; stroke-dasharray: 100 100; stroke-dashoffset: 75; opacity: .55; }
+.sp-dash { fill: none; stroke: rgba(110,130,255,.32); stroke-width: 8; stroke-dasharray: 26 30; stroke-linecap: round; }
+.sp-ticks line { stroke: rgba(195,205,234,.35); stroke-width: 3; stroke-linecap: round; }
+.sp-labels text { font: 600 24px var(--cond); fill: var(--muted); letter-spacing: .01em; }
+.sp-labels .sp-was { fill: #FF6B7D; }
+.sp-labels .sp-now { fill: #fff; font-size: 34px; font-weight: 700; }
+.sp-labels .sp-tag { font: 500 18px var(--cond); fill: var(--muted); }
+.sp-labels .sp-tag--now { fill: var(--cyan); }
+.sp-dot { filter: drop-shadow(0 0 14px rgba(0,221,248,.9)); }
+.sp-dot.is-done { animation: dotPulse 2.4s ease-in-out infinite; }
+@keyframes dotPulse { 50% { filter: drop-shadow(0 0 26px rgba(0,221,248,1)); } }
+.sp-read { display: none; }
+.sp-read__v { font: 700 96px var(--cond); fill: #fff; }
+.sp-read__l { font: 500 26px var(--cond); fill: var(--muted); }
+.approved-card { z-index: 2; }
+
+/* ---------- tipografia: números de painel ---------- */
+.race__time, .live__clock, .journey__metric b, .timeline time, .cell-bar, .dash td, .cmp__b b, .handoff__steps li b, .ba__tag { font-family: var(--cond); font-style: normal; }
+.live__clock { font: 600 clamp(72px, 13vw, 184px)/1 var(--cond); letter-spacing: -.01em; }
+.race__time { font-weight: 700; font-size: 30px; }
+.timeline time { font-weight: 600; font-size: 16px; letter-spacing: .01em; }
+.journey__metric b { font-weight: 700; font-size: 1.25em; }
+.cmp__b b { font-weight: 700; font-size: 18px; }
+.handoff__steps li b { font-weight: 700; font-size: 18px; }
+.dash td { font-size: 16px; }
+
+/* ---------- rótulos: caixa normal, sem espaçamento largo ---------- */
+.kicker, .funnel__title, .ba__card small, .crm__auto small, .crm__side small, .handoff__head small, .weeks span, .person__brands span, .group__brand small, .compare__head > span, .outcome__card span, .race__head span, .jtag, .jcol small, .dash th, .prose th {
+  text-transform: none !important; letter-spacing: .01em !important;
+}
+.kicker { font: 600 18px/1.2 var(--cond); color: var(--cyan); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.kicker::before { content: ""; width: 22px; height: 3px; border-radius: 3px; background: var(--grad); flex: none; }
+.funnel__title, .ba__card small, .crm__auto small, .crm__side small, .handoff__head small, .weeks span, .person__brands span, .group__brand small { font: 600 16px/1.2 var(--cond) !important; }
+.compare__head > span { font: 600 15px/1.2 var(--cond) !important; }
+.outcome__card span { font: 700 14px/1 var(--cond); }
+
+/* ---------- títulos alinhados à esquerda ---------- */
+.center-head { text-align: left; justify-items: start; margin-bottom: 52px; max-width: 760px; }
+.center-head .h2 { max-width: 22ch; }
+.source.center, p.center { text-align: left; }
+
+/* ---------- sem fade em cada bloco ---------- */
+.js .reveal, .js .reveal.is-in { opacity: 1; transform: none; transition: none; }
+
+/* ---------- recursos: lista aberta, não cartões ---------- */
+.features { gap: 44px 40px; }
+.feature { padding: 26px 0 0; border: 0; border-top: 1px solid var(--line-2); border-radius: 0; background: none; }
+.feature:hover { transform: none; }
+.feature::before { inset: -1px auto auto 0; width: 48px; height: 2px; opacity: 1; }
+.feature__ico { width: auto; height: auto; background: none; border: 0; margin-bottom: 16px; place-items: start; }
+.feature__ico svg { width: 28px; height: 28px; }
+
+@media (max-width: 920px) {
+  .hero__visual { flex-direction: column; align-items: center; padding: 10px 0 30px; }
+  .speedo { position: relative; left: auto; top: auto; transform: none; width: min(460px, 100%); margin: 0 auto -6px; }
+  .sp-read { display: inline; }
+  .sp-labels text { font-size: 30px; }
+  .sp-labels .sp-now { font-size: 40px; }
+  .sp-labels .sp-tag { font-size: 24px; }
+}
+@media (max-width: 640px) {
+  .hero__visual { padding-top: 0; }
+  .features { gap: 34px; }
+}
