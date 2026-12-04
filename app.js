@@ -551,36 +551,3 @@ if (crmBoard) {
   crmGo(0);
   requestAnimationFrame(crmLoop);
 }
-
-/* ---------- velocímetro do hero ---------- */
-(function speedo() {
-  const fill = $("sp-fill"), glow = $("sp-glow"), dot = $("sp-dot"), read = $("sp-read");
-  if (!fill) return;
-  const CX = 300, CY = 300, R = 262, T0 = 0.25, T1 = 1;
-  const at = (t) => { const a = ((210 - 240 * t) * Math.PI) / 180; return [CX + R * Math.cos(a), CY - R * Math.sin(a)]; };
-  // tempo exibido no mostrador, em segundos, para cada posição (escala log de 28 min a 15 s)
-  const secs = (t) => Math.exp(Math.log(1680) + ((t - T0) / (T1 - T0)) * (Math.log(15) - Math.log(1680)));
-  const label = (s) => (s >= 60 ? Math.round(s / 60) + " min" : Math.round(s) + " s");
-  const set = (t) => {
-    const off = String(100 - t * 100);
-    fill.style.strokeDashoffset = off; glow.style.strokeDashoffset = off;
-    const [x, y] = at(t); dot.setAttribute("cx", x.toFixed(1)); dot.setAttribute("cy", y.toFixed(1));
-    if (read) read.textContent = label(secs(Math.max(t, T0)));
-  };
-  if (reduceMotion) { set(T1); dot.classList.add("is-done"); return; }
-  set(T0);
-  const DELAY = 700, DUR = 2100;
-  const ease = (p) => 1 - Math.pow(1 - p, 4);
-  let t0 = null;
-  const step = (now) => {
-    if (t0 === null) t0 = now;
-    const p = Math.min(Math.max((now - t0 - DELAY) / DUR, 0), 1);
-    set(T0 + (T1 - T0) * ease(p));
-    if (p < 1) requestAnimationFrame(step); else dot.classList.add("is-done");
-  };
-  // começa quando o velocímetro aparece na tela (no celular ele fica abaixo da dobra)
-  const svg = fill.ownerSVGElement;
-  new IntersectionObserver((e, obs) => {
-    if (e[0].isIntersecting) { obs.disconnect(); requestAnimationFrame(step); }
-  }, { threshold: 0.45 }).observe(svg);
-})();
