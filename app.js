@@ -254,6 +254,12 @@ $("calc-cta").addEventListener("click", () => {
 /* ---------- formulário ---------- */
 const form = $("lead-form");
 const note = $("form-note");
+// sem número configurado, o botão não promete WhatsApp
+if (!WHATSAPP_NUMBER) {
+  const btn = form.querySelector('button[type="submit"]');
+  if (btn && btn.firstChild && btn.firstChild.nodeType === 3) btn.firstChild.textContent = "Pedir demonstração ";
+  note.firstChild.textContent = "Abre a agenda da AutoGenius para marcar a demonstração. Sem spam. Veja a ";
+}
 
 form.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -294,7 +300,9 @@ form.addEventListener("submit", (e) => {
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
     : FALLBACK_URL;
   window.open(url, "_blank", "noopener");
-  note.textContent = "Pronto! Se o WhatsApp não abriu, toque no botão de novo.";
+  note.textContent = WHATSAPP_NUMBER
+    ? "Pronto! Se o WhatsApp não abriu, toque no botão de novo."
+    : "Pronto! Se a agenda não abriu, toque no botão de novo.";
 });
 form.querySelectorAll("input").forEach((f) => f.addEventListener("input", () => f.classList.remove("invalid")));
 

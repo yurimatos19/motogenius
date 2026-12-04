@@ -989,3 +989,28 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .hero__visual .approved-card b { font-size: 14px; }
   .hero__visual .approved-card small { font-size: 12px; }
 }
+
+/* ==========================================================
+   v5 · ajustes finos da crítica de design
+   ========================================================== */
+/* segmentos: ícone no lugar do número (não é uma sequência) */
+.who__card span.who__ico { -webkit-text-stroke: 0; color: inherit; font: inherit; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: rgba(7,85,244,.16); border: 1px solid rgba(36,107,255,.4); margin-bottom: 20px; }
+.who__ico svg { width: 22px; height: 22px; fill: none; stroke: var(--cyan); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+/* segurança: sem numeração, título com marcador */
+.guard__item h3 { margin-top: 0; display: flex; align-items: center; gap: 10px; }
+.guard__item h3::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px rgba(0,221,248,.8); flex: none; }
+
+/* conexões: mesmo alinhamento dos outros títulos, rótulos legíveis */
+.flow__head { text-align: left; }
+.flow__col small { font: 600 16px/1.2 var(--cond); letter-spacing: .01em; text-transform: none; }
+.node em { font-size: 12.5px; font-weight: 600; font-family: var(--cond); }
+
+/* prova no topo vira link para o caso */
+.hero__proof a { display: grid; gap: 2px; }
+.hero__proof a span { text-decoration: underline; text-decoration-color: rgba(0,221,248,.5); text-underline-offset: 4px; }
+.hero__proof a:hover span { color: var(--cyan); }
+
+/* prova junto do formulário */
+.form__proof { display: flex; gap: 10px; align-items: flex-start; margin: -4px 0 6px; font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
+.form__proof .dot { margin-top: 6px; flex: none; }
