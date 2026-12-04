@@ -115,8 +115,8 @@ Menos de 30 dias.
 O MotoGenius é a plataforma para lojas de motos da AutoGenius, empresa de inteligência artificial de Recife-PE. Não é uma agência de marketing: os engenheiros constroem o próprio produto, e ele funciona junto com a agência da loja.
 
 - AutoGenius: mais de 80 empresas com IA em produção e 3 milhões de mensagens processadas pelos agentes. https://useautogenius.com
-- Yuri Matos, fundador e CEO da AutoGenius (mais de 80 empresas com IA em produção). Na Amigo Tech, criou a IA que ficou entre as 6 melhores do mundo em 2025 em um prêmio mundial do Google. Na Onebeat, empresa de IA de estoque para o varejo, foi o analista de dados responsável pela operação no Brasil.
-- Guilherme Moraes, sócio do MotoGenius e da concessionária Moto Fácil: passou pela Moto Honda da Amazônia (comercial, treinamento e campo pós-venda) e pela ACE Consultoria. Formado em Administração na UFPE.
+- Yuri Matos, fundador e CEO da AutoGenius (mais de 80 empresas com IA em produção). Na Amigo Tech, criou a IA que ficou entre as 6 melhores do mundo em 2025 em um prêmio mundial do Google. Na Onebeat, foi o analista de dados responsável pela operação no Brasil, com IA de estoque para redes como Aramis, Calvin Klein, Vivara e Usaflex.
+- Guilherme Moraes, sócio do MotoGenius e da concessionária Moto Fácil, onde o MotoGenius foi construído e testado. Passou pela Moto Honda da Amazônia (comercial, treinamento e campo pós-venda). Formado em Administração pela UFPE.
 
 ## Contato
 
