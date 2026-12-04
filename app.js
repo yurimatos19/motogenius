@@ -173,6 +173,13 @@ function calc() {
   $("r-motos").textContent = fmt(motos);
   $("r-reais").textContent = brl(reais);
   $("r-ano").textContent = brl(reais * 12);
+  const perdidos = leads * (frio / 100); // leads/mês que esfriam
+  const horas = perdidos > 0 ? 720 / perdidos : 0;
+  const cada = horas >= 24 ? `1 lead a cada ${fmt(horas / 24)} ${Math.round(horas / 24) === 1 ? "dia" : "dias"}`
+    : horas >= 1.5 ? `1 lead a cada ${fmt(horas)} horas`
+    : horas >= 1 ? "1 lead a cada hora"
+    : `1 lead a cada ${Math.max(1, Math.round(horas * 60))} minutos`;
+  const ev = $("r-every"); if (ev) ev.textContent = cada;
   const pct = Math.min(motos / 60, 1); // 60 motos = ponteiro no máximo
   $("calc-arc").style.strokeDashoffset = String(100 - Math.max(pct * 100, 3));
 }
@@ -245,8 +252,8 @@ inputs.forEach((i) => i.addEventListener("change", () => (calcUsed = true), { on
 $("calc-cta").addEventListener("click", () => {
   const leads = +$("leads").value;
   const vol = leads <= 300 ? "Até 300" : leads <= 1000 ? "300 a 1.000" : leads <= 3000 ? "1.000 a 3.000" : "Mais de 3.000";
-  const sel = document.querySelector('#lead-form [name="volume"]');
-  if (sel) sel.value = vol;
+  const radio = document.querySelector(`#lead-form input[name="volume"][value="${vol}"]`);
+  if (radio) { radio.checked = true; formStep(2); }
   calcUsed = true;
   track("calculator_cta", { leads, motos: $("r-motos").textContent });
 });
@@ -254,6 +261,26 @@ $("calc-cta").addEventListener("click", () => {
 /* ---------- formulário ---------- */
 const form = $("lead-form");
 const note = $("form-note");
+// formulário em 2 passos: primeiro um toque, depois os dados
+const steps = [...form.querySelectorAll(".form__step")];
+function formStep(n) {
+  steps.forEach((st) => { const on = +st.dataset.step === n; st.hidden = !on; st.classList.toggle("is-on", on); });
+  $("form-bar").style.width = n === 1 ? "50%" : "100%";
+  if (n === 2) {
+    const v = form.querySelector('input[name="volume"]:checked');
+    $("step2-hint").textContent = v && v.value !== "Não sei"
+      ? `Anotado: ${v.value} leads por mês. Agora é só dizer quem é você.`
+      : "Leva menos de 30 segundos.";
+  }
+}
+form.querySelectorAll('input[name="volume"]').forEach((r) => r.addEventListener("change", () => {
+  track("form_step", { step: 1, volume: r.value });
+  setTimeout(() => { formStep(2); form.querySelector('input[name="nome"]').focus({ preventScroll: true }); }, 220);
+}));
+$("form-back").addEventListener("click", () => formStep(1));
+$("form-again").addEventListener("click", () => window.open(lastUrl, "_blank", "noopener"));
+let lastUrl = FALLBACK_URL;
+
 // sem número configurado, o botão não promete WhatsApp
 if (!WHATSAPP_NUMBER) {
   const btn = form.querySelector('button[type="submit"]');
@@ -276,6 +303,7 @@ form.addEventListener("submit", (e) => {
   }
   note.classList.remove("err");
   const d = Object.fromEntries(new FormData(form));
+  d.volume = d.volume || "Não informado";
   const calcLine = calcUsed
     ? `\nNa calculadora: ${$("r-motos").textContent} motos por mês perdidas (${$("r-reais").textContent})`
     : "";
@@ -299,10 +327,16 @@ form.addEventListener("submit", (e) => {
   const url = WHATSAPP_NUMBER
     ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`
     : FALLBACK_URL;
+  lastUrl = url;
   window.open(url, "_blank", "noopener");
-  note.textContent = WHATSAPP_NUMBER
-    ? "Pronto! Se o WhatsApp não abriu, toque no botão de novo."
-    : "Pronto! Se a agenda não abriu, toque no botão de novo.";
+  const first = d.nome.trim().split(/\s+/)[0];
+  $("done-title").textContent = `Pronto, ${first}!`;
+  $("done-text").textContent = WHATSAPP_NUMBER
+    ? `Sua mensagem sobre a ${d.loja.trim()} abriu no WhatsApp. É só enviar. O que acontece depois:`
+    : `Abrimos a agenda para você marcar a demonstração da ${d.loja.trim()}. O que acontece depois:`;
+  $("form-again").textContent = WHATSAPP_NUMBER ? "Não abriu? Abrir o WhatsApp de novo" : "Não abriu? Abrir a agenda de novo";
+  formStep(3);
+  $("form-bar").style.width = "100%";
 });
 form.querySelectorAll("input").forEach((f) => f.addEventListener("input", () => f.classList.remove("invalid")));
 
